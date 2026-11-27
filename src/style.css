@@ -207,10 +207,13 @@ a.medallion:hover { background: #483553; }
   .main-nav a[aria-current]::after { bottom: -.87rem; }
   .socials a:not(.pill) { display: none; }
   .hero { padding: 8rem 5vw 4rem; }
-  .hero-inner { --hero-size: clamp(2.15rem, 10.6vw, 4.9rem); width: 100%; grid-template-columns: 1fr; }
+  .hero-inner { --hero-size: clamp(2rem, 10.9vw, 4.9rem); width: 100%; grid-template-columns: minmax(0, 1fr); }
   .hero-first, .hero-last { grid-column: 1; }
-  .hero-first { gap: .12em; }
-  .hero-first .portrait { width: .86em; }
+  .hero-first { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3em .24em; }
+  .hero-first .portrait { width: clamp(4.4rem, 16vw, 6rem); }
+  .hero-first i { writing-mode: horizontal-tb; transform: none; font-size: clamp(1rem, 4vw, 1.5rem); }
+  .hero-first b { grid-column: 1 / -1; }
+  .hero-last { margin-top: .09em; }
   .hero-bio { grid-column: 1; grid-row: 3; padding: 1rem 0 .4rem; }
   .hero-stats { margin-top: .9rem; }
   .medallion { width: 4.1rem; }
