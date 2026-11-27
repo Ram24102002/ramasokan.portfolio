@@ -11,6 +11,10 @@ const aboutPortrait = import.meta.env.BASE_URL + 'footer-image.jpg';
 const certificateUrl = file => import.meta.env.BASE_URL + 'certificates/' + file;
 const projectHref = id => '#project/' + id;
 
+function NewTabLink(props) {
+  return <a {...props} target="_blank" rel="noopener" />;
+}
+
 function Navigation({ active, index }) {
   return (
     <header className="topbar">
@@ -23,26 +27,26 @@ function Navigation({ active, index }) {
           </>
         ) : (
           <>
-            {index > 0 ? <a href={projectHref(projects[index - 1].id)}>Previous</a> : <a href="#projects">All projects</a>}
-            {index < projects.length - 1 && <a href={projectHref(projects[index + 1].id)}>Next</a>}
+            {index > 0 ? <NewTabLink href={projectHref(projects[index - 1].id)}>Previous</NewTabLink> : <a href="#projects">All projects</a>}
+            {index < projects.length - 1 && <NewTabLink href={projectHref(projects[index + 1].id)}>Next</NewTabLink>}
           </>
         )}
       </nav>
       <div className="socials">
         <a className="mail-icon" href={email} aria-label="Email">✉</a>
-        <a className="linkedin-icon" href={linkedin} aria-label="LinkedIn">in</a>
-        <a className="github-icon" href={github} aria-label="GitHub">
+        <NewTabLink className="linkedin-icon" href={linkedin} aria-label="LinkedIn">in</NewTabLink>
+        <NewTabLink className="github-icon" href={github} aria-label="GitHub">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.09c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.26-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98a4.36 4.36 0 0 1 1.16 3.02c0 4.32-2.63 5.28-5.14 5.56.41.35.77 1.04.77 2.09v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z" />
           </svg>
-        </a>
-        <a className="instagram-icon" href={instagram} aria-label="Instagram">
+        </NewTabLink>
+        <NewTabLink className="instagram-icon" href={instagram} aria-label="Instagram">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
           </svg>
-        </a>
+        </NewTabLink>
         <a className="pill nav-contact" href={index < 0 ? '#contact' : email}>Get in touch</a>
       </div>
     </header>
@@ -77,7 +81,7 @@ function Hero() {
           <div className="medallion gold"><strong>12+</strong><span>Feature<br />releases</span></div>
           <div className="medallion rose"><strong>30+</strong><span>Regression<br />cycles</span></div>
           <div className="medallion mint"><strong>1,511</strong><span>Hours saved<br />annually</span></div>
-          <a className="medallion" href={resume} download="Ramachandran_Asokan_Resume.pdf"><strong aria-hidden="true">📄</strong><span>Download<br />résumé</span></a>
+          <NewTabLink className="medallion" href={resume}><strong aria-hidden="true">📄</strong><span>View<br />résumé</span></NewTabLink>
         </div>
       </div>
     </section>
@@ -163,9 +167,9 @@ function Credentials() {
               <form method="dialog"><button className="pill" type="submit">Close</button></form>
             </header>
             <img src={certificateUrl(selected.image)} alt={selected.name + ' certificate'} />
-            <a className="text-link" href={certificateUrl(selected.document ?? selected.image)} target="_blank" rel="noopener">
+            <NewTabLink className="text-link" href={certificateUrl(selected.document ?? selected.image)}>
               {selected.document ? 'Open original PDF' : 'Open full-size image'}
-            </a>
+            </NewTabLink>
           </>
         )}
       </dialog>
@@ -198,7 +202,7 @@ function Projects() {
           <article className="project-card" key={project.id}>
             <p className="project-type">{project.type}</p>
             <h3>{project.name}</h3>
-            <a className="pill project-button" href={projectHref(project.id)} aria-label={'Show project: ' + project.name}>Show project</a>
+            <NewTabLink className="pill project-button" href={projectHref(project.id)} aria-label={'Show project: ' + project.name}>Show project</NewTabLink>
             <ProjectPreview project={project} />
           </article>
         ))}
@@ -216,7 +220,7 @@ function About() {
           <p className="handwritten">That’s me</p>
           <h2 id="about-title">Call me <em>Ram</em></h2>
           <p>I studied computer applications at the University of Madras. I’ve volunteered with NSS and participated in karate at the national level.</p>
-          <div className="contact" id="contact"><a className="pill" href={email}>Email me</a><a className="text-link" href={linkedin}>LinkedIn</a><a className="text-link" href={github}>GitHub</a><a className="text-link" href={instagram}>Instagram</a></div>
+          <div className="contact" id="contact"><a className="pill" href={email}>Email me</a><NewTabLink className="text-link" href={linkedin}>LinkedIn</NewTabLink><NewTabLink className="text-link" href={github}>GitHub</NewTabLink><NewTabLink className="text-link" href={instagram}>Instagram</NewTabLink></div>
         </div>
       </div>
       <a className="scroll-up" href="#home">Scroll<br />up</a>
@@ -245,7 +249,7 @@ function CaseStudy({ project, index }) {
       <section className="case-section">
         <h2>Technology stack</h2><p>{project.stack.join(' · ')}</p>
       </section>
-      <div className="case-footer"><a className="pill" href="#projects">Back to projects</a>{index < projects.length - 1 && <a className="text-link" href={projectHref(projects[index + 1].id)}>Next project</a>}</div>
+      <div className="case-footer"><a className="pill" href="#projects">Back to projects</a>{index < projects.length - 1 && <NewTabLink className="text-link" href={projectHref(projects[index + 1].id)}>Next project</NewTabLink>}</div>
     </main>
   );
 }
