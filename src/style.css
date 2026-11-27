@@ -207,7 +207,7 @@ a.medallion:hover { background: #483553; }
   .main-nav a[aria-current]::after { bottom: -.87rem; }
   .socials a:not(.pill) { display: none; }
   .hero { padding: 8rem 5vw 4rem; }
-  .hero-inner { --hero-size: clamp(2rem, 10.9vw, 4.9rem); width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .hero-inner { --hero-size: clamp(2rem, 12vw, 5.4rem); width: 100%; grid-template-columns: minmax(0, 1fr); }
   .hero-first, .hero-last { grid-column: 1; }
   .hero-first { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3em .24em; }
   .hero-first .portrait { width: clamp(4.4rem, 16vw, 6rem); }
