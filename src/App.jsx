@@ -219,7 +219,7 @@ function About() {
         <div>
           <p className="handwritten">That’s me</p>
           <h2 id="about-title">Call me <em>Ram</em></h2>
-          <p>I studied computer applications at the University of Madras. I’ve volunteered with NSS and participated in karate at the national level.</p>
+          <p>I like figuring out why things break. That can mean tracing an API response, reproducing a bug, or building a small app to try an idea.</p>
           <div className="contact" id="contact"><a className="pill" href={email}>Email me</a><NewTabLink className="text-link" href={linkedin}>LinkedIn</NewTabLink><NewTabLink className="text-link" href={github}>GitHub</NewTabLink><NewTabLink className="text-link" href={instagram}>Instagram</NewTabLink></div>
         </div>
       </div>
