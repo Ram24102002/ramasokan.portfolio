@@ -212,8 +212,17 @@ a.medallion:hover { background: #483553; }
   .hero-first { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3em .24em; }
   .hero-first .portrait { width: clamp(4.4rem, 16vw, 6rem); }
   .hero-first i { writing-mode: horizontal-tb; transform: none; font-size: clamp(1rem, 4vw, 1.5rem); }
-  .hero-first b { grid-column: 1 / -1; }
-  .hero-last { margin-top: .09em; }
+  .hero-first b {
+    grid-column: 1 / -1;
+    background-image: linear-gradient(110deg, #c4a9ff, #fff4e6 78%);
+    background-size: 100% 100%;
+    animation: none;
+  }
+  .hero-last {
+    margin-top: .09em;
+    background-image: linear-gradient(110deg, #ffe4b4, var(--gold) 75%);
+    background-size: 100% 100%;
+  }
   .hero-bio { grid-column: 1; grid-row: 3; padding: 1rem 0 .4rem; }
   .hero-stats { margin-top: .9rem; }
   .medallion { width: 4.1rem; }
